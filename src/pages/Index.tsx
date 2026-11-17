@@ -4,6 +4,7 @@ import { GravityCanvas } from '@/components/GravityCanvas';
 import { ControlPanel } from '@/components/ControlPanel';
 import { InfoPanel } from '@/components/InfoPanel';
 import { PresetScenarios } from '@/components/PresetScenarios';
+import { AskProfessor } from '@/components/AskProfessor';
 import { ChallengePanel } from '@/components/ChallengePanel';
 import { sfx } from '@/lib/sound';
 import { useGravitySimulation } from '@/hooks/useGravitySimulation';
@@ -101,6 +102,7 @@ const Index = () => {
               bodies={gameState.bodies}
               totalEnergy={totalEnergy}
             />
+            <AskProfessor bodies={gameState.bodies} />
           </div>
         </div>
 
