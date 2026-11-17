@@ -4,6 +4,8 @@ import { GravityCanvas } from '@/components/GravityCanvas';
 import { ControlPanel } from '@/components/ControlPanel';
 import { InfoPanel } from '@/components/InfoPanel';
 import { PresetScenarios } from '@/components/PresetScenarios';
+import { ChallengePanel } from '@/components/ChallengePanel';
+import { sfx } from '@/lib/sound';
 import { useGravitySimulation } from '@/hooks/useGravitySimulation';
 
 const Index = () => {
@@ -85,7 +87,7 @@ const Index = () => {
                 bodies={gameState.bodies}
                 showTrails={gameState.showTrails}
                 showVectors={gameState.showVectors}
-                onCanvasClick={addBody}
+                onCanvasClick={(p, v) => { sfx.launch(); addBody(p, v); }}
                 width={canvasSize.width}
                 height={canvasSize.height}
               />
@@ -93,7 +95,8 @@ const Index = () => {
           </div>
 
           {/* Right sidebar - Info */}
-          <div className="lg:w-72 flex-shrink-0 overflow-y-auto">
+          <div className="lg:w-72 flex-shrink-0 overflow-y-auto space-y-4">
+            <ChallengePanel bodies={gameState.bodies} />
             <InfoPanel
               bodies={gameState.bodies}
               totalEnergy={totalEnergy}
